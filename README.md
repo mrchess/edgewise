@@ -196,6 +196,9 @@ Produces `dist/Edgewise.app` and a DMG. The build finds a signing identity itsel
 preferring Developer ID over Apple Development. Set `NOTARY_PROFILE` to a stored
 `notarytool` profile to notarise and staple.
 
+The default build targets both Apple silicon and Intel. On Apple silicon with
+only the Command Line Tools installed, run `ARCHS=arm64 ./Scripts/build-app.sh`.
+
 ## Credits
 
 - [ymlaine/TouchscreenDriver](https://github.com/ymlaine/TouchscreenDriver) — the

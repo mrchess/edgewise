@@ -12,12 +12,18 @@ VERSION="$(grep -o '"[0-9]\+\.[0-9]\+\.[0-9]\+"' Sources/EdgewiseCore/Support/Ve
 BUNDLE_ID="io.github.edgewise.Edgewise"
 APP="dist/Edgewise.app"
 
-echo "==> Building Edgewise $VERSION (universal)"
-rm -rf dist && mkdir -p dist
-swift build -c release --arch arm64 --arch x86_64 --product EdgewiseApp
-swift build -c release --arch arm64 --arch x86_64 --product edgewise-diag
+read -r -a architectures <<< "${ARCHS:-arm64 x86_64}"
+ARCH_ARGS=()
+for arch in "${architectures[@]}"; do
+    ARCH_ARGS+=(--arch "$arch")
+done
 
-BIN_DIR="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)"
+echo "==> Building Edgewise $VERSION (${ARCHS:-universal})"
+rm -rf dist && mkdir -p dist
+swift build -c release "${ARCH_ARGS[@]}" --product EdgewiseApp
+swift build -c release "${ARCH_ARGS[@]}" --product edgewise-diag
+
+BIN_DIR="$(swift build -c release "${ARCH_ARGS[@]}" --show-bin-path)"
 
 echo "==> Assembling app bundle"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
